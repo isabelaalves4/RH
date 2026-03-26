@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interlaser RH</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f57c00;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+  width:320px;
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#f57c00;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+.erro{
+  color:red;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Interlaser RH</h2>
+
+  <input id="email" placeholder="E-mail">
+  <input id="senha" type="password" placeholder="Senha">
+
+  <button onclick="login()">Entrar</button>
+
+  <div id="msg" class="erro"></div>
+</div>
+
+<script>
+const supabase = window.supabase.createClient(
+  "https://gmofgkoethdsrilpbyno.supabase.co",
+  "sb_publishable_HJIr6HzrryYZMcKjPykcYg_Gvzz5zeI"
+);
+
+async function login(){
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  document.getElementById("msg").innerText = "Verificando...";
+
+  const { data, error } = await supabase
+    .from("usuarios")
+    .select("*")
+    .eq("email", email)
+    .eq("senha", senha)
+    .single();
+
+  if(error || !data){
+    document.getElementById("msg").innerText = "Login inválido";
+    return;
+  }
+
+  document.getElementById("msg").innerText = "Login OK";
+
+  // aqui você pode redirecionar
+  // window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
